@@ -1062,9 +1062,9 @@
               <h3>Pick your country</h3>
               <p>
                 Check in with your name, liaise with your partner, then
-                <a href="#pick">claim a country</a> you'd love to visit. Kieran,
-                Monty and Anvay can share one country or take their own. Picks
-                lock on <span class="lockText"></span>.
+                <a href="#pick">claim a country</a> you'd love to visit. One
+                country each, first come first served. Picks lock on
+                <span class="lockText"></span>.
               </p>
             </div>
           </li>
@@ -1161,9 +1161,9 @@
       <section id="gate" aria-labelledby="drawH">
         <h2 id="drawH">Check your gate</h2>
         <p class="lede">
-          Courses are set. Kieran, Monty and Anvay are on starters, together
-          or separately as they like; Favour &amp; Marli and Oscar &amp; Anna take
-          mains; Dhyaan &amp; Neha have dessert.
+          Courses are set. Kieran and Anvay take a starter each; Favour &amp;
+          Marli and Monty &amp; Anna are on mains; Dhyaan &amp; Neha have
+          dessert.
         </p>
         <div class="board" id="board">
           <div id="legs"></div>
@@ -1202,7 +1202,8 @@
       };
 
       // Who cooks with whom, and the course each group is on.
-      // `team` means those groups are allowed to share one country if they want to.
+      // Group ids are just database keys: Monty keeps g6 from when he cooked
+      // solo, so the country he already picked stays with him and Anna.
       const GROUPS = [
         {
           id: "g1",
@@ -1217,31 +1218,22 @@
           people: ["Favour", "Marli"],
         },
         {
-          id: "g3",
-          name: "Oscar & Anna",
+          id: "g6",
+          name: "Monty & Anna",
           course: "main",
-          people: ["Oscar", "Anna"],
+          people: ["Monty", "Anna"],
         },
         {
           id: "g5",
           name: "Kieran",
           course: "starter",
           people: ["Kieran"],
-          team: "trio",
-        },
-        {
-          id: "g6",
-          name: "Monty",
-          course: "starter",
-          people: ["Monty"],
-          team: "trio",
         },
         {
           id: "g7",
           name: "Anvay",
           course: "starter",
           people: ["Anvay"],
-          team: "trio",
         },
       ];
       /* ============================================================= */
