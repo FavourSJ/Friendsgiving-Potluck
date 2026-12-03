@@ -11,14 +11,14 @@ Static site (GitHub Pages). Edit the `CONFIG` and `GROUPS` blocks at the top of 
        "claims": {
          ".read": true,
          "$gid": {
-           ".write": "newData.exists() && now < 1796256000000",
+           ".write": "newData.exists() && now < 1796407200000",
            ".validate": "$gid.matches(/^g[1-7]$/) && newData.hasChildren(['country','ts']) && newData.child('country').isString() && newData.child('country').val().length < 60"
          }
        }
      }
    }
    ```
-   `1796256000000` is midnight at the start of Thursday 3rd December 2026 (UTC, same as London in winter).
+   `1796407200000` is 6pm on Friday 4th December 2026 (UTC, same as London in winter), an hour before the dinner.
    After that moment nobody can add or change a pick, in the page or outside it.
    To move the date, change `lockISO` and `lockText` in `index.html` and this number
    (milliseconds since 1970, e.g. from https://www.epochconverter.com).
